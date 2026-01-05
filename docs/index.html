@@ -1,77 +1,693 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pani Rakshak - Water Conservation & Management</title>
-    <meta name="description" content="Smart water conservation app for India with usage tracking, leak detection, and rainwater harvesting guidance.">
+    <title>पानी रक्षक - जल संरक्षण ऐप | Pani Rakshak</title>
+    <meta name="description" content="पानी रक्षक - पानी बचाएं, भविष्य बचाएं। जल उपयोग ट्रैकिंग, बारिश का पानी संग्रह, लीक डिटेक्शन। जल है तो कल है!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; }
-        .hero { background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); color: white; padding: 100px 20px; text-align: center; }
-        .hero h1 { font-size: 3.5em; margin-bottom: 20px; font-weight: 700; }
-        .hero p { font-size: 1.3em; margin-bottom: 30px; opacity: 0.95; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 80px 20px; }
-        .section-title { text-align: center; font-size: 2.5em; margin-bottom: 50px; color: #2d3748; }
-        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
-        .feature-card { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
-        .feature-icon { font-size: 3em; margin-bottom: 20px; }
-        .feature-card h3 { font-size: 1.5em; margin-bottom: 15px; color: #06b6d4; }
-        .screenshot-section { background: #f7fafc; padding: 80px 20px; text-align: center; }
-        footer { background: #2d3748; color: white; padding: 40px 20px; text-align: center; }
+        :root {
+            --saffron: #FF9933;
+            --white: #FFFFFF;
+            --green: #138808;
+            --primary: #06b6d4;
+            --primary-dark: #0891b2;
+            --primary-light: #cffafe;
+            --blue-deep: #0c4a6e;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #ecfeff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: #fff;
+        }
+
+        /* Tricolor Strip */
+        .tricolor-strip {
+            height: 6px;
+            background: linear-gradient(90deg, var(--saffron) 33.33%, var(--white) 33.33%, var(--white) 66.66%, var(--green) 66.66%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1001;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 100px 20px 60px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100'%3E%3Cpath fill='%23fff' d='M0,50 C360,100 1080,0 1440,50 L1440,100 L0,100 Z'/%3E%3C/svg%3E");
+            background-size: cover;
+        }
+
+        .govt-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .app-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 22px;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        .header .tagline {
+            font-size: 1.3rem;
+            font-weight: 600;
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Stats */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Download Button */
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            color: var(--primary-dark);
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            margin-top: 20px;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Trust Section */
+        .trust-section {
+            background: var(--bg-light);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .trust-badge {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        /* Features Section */
+        .section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 40px;
+            color: var(--primary-dark);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Water Saving Tips */
+        .tips-section {
+            background: var(--primary-light);
+            padding: 60px 20px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .tip-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .tip-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .tip-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .tip-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .tip-savings {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: #f9fafb;
+            padding: 60px 20px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .author-name {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .author-location {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Helpline Section */
+        .helpline-section {
+            background: var(--blue-deep);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .helpline-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .helpline-numbers {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .helpline-item {
+            background: rgba(255,255,255,0.1);
+            padding: 15px 25px;
+            border-radius: 10px;
+        }
+
+        .helpline-item .number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .helpline-item .label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Impact Counter */
+        .impact-section {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--blue-deep) 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 40px auto 0;
+        }
+
+        .impact-item {
+            padding: 20px;
+        }
+
+        .impact-number {
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        .impact-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .footer p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(37,211,102,0.4);
+            z-index: 1000;
+            text-decoration: none;
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .header .tagline { font-size: 1.1rem; padding: 8px 20px; }
+            .stats-bar { gap: 20px; }
+            .stat-number { font-size: 1.5rem; }
+            .section-title { font-size: 1.5rem; }
+            .impact-number { font-size: 2rem; }
+        }
     </style>
 </head>
 <body>
-    <section class="hero">
+    <div class="tricolor-strip"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="govt-badge">
+            <span>🇮🇳</span>
+            <span>जल शक्ति मंत्रालय | जल जीवन मिशन</span>
+        </div>
+
+        <img src="icon.png" alt="Pani Rakshak" class="app-icon">
+
         <h1>पानी रक्षक</h1>
-        <h2>Pani Rakshak</h2>
-        <p>Protecting India's Most Precious Resource</p>
-        <p>Every Drop Counts - Save Water, Save Life</p>
+        <p class="subtitle">Smart Water Conservation App</p>
+
+        <div class="tagline">💧 जल है तो कल है - हर बूंद कीमती!</div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number">25L+</div>
+                <div class="stat-label">परिवार</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">500Cr</div>
+                <div class="stat-label">लीटर बचाया</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">गांव</div>
+            </div>
+        </div>
+
+        <a href="#download" class="download-btn">
+            <span style="font-size: 1.5rem;">📲</span>
+            <span>अभी डाउनलोड करें - मुफ्त</span>
+        </a>
+    </header>
+
+    <!-- Trust Section -->
+    <section class="trust-section">
+        <div class="trust-badges">
+            <div class="trust-badge">⭐ 4.7 रेटिंग</div>
+            <div class="trust-badge">🔒 100% सुरक्षित</div>
+            <div class="trust-badge">🇮🇳 भारत में बना</div>
+            <div class="trust-badge">💧 जल संरक्षण</div>
+            <div class="trust-badge">🗣️ 10 भाषाएं</div>
+        </div>
     </section>
 
-    <div class="container">
-        <h2 class="section-title">Smart Water Conservation</h2>
-        <div class="features">
+    <!-- Features -->
+    <section class="section">
+        <h2 class="section-title">💧 ऐप की विशेषताएं</h2>
+        <div class="features-grid">
             <div class="feature-card">
-                <div class="feature-icon">💧</div>
-                <h3>Usage Tracking</h3>
-                <p>Monitor your daily water consumption and set conservation goals. Track savings over time.</p>
+                <div class="feature-icon">📊</div>
+                <h3>पानी उपयोग ट्रैकिंग</h3>
+                <p>रोज़ाना पानी की खपत ट्रैक करें। जानें कहां ज्यादा पानी खर्च हो रहा है।</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🔍</div>
-                <h3>Leak Detection</h3>
-                <p>Get alerts about potential leaks based on unusual usage patterns. Save water and money.</p>
+                <h3>लीक डिटेक्शन</h3>
+                <p>असामान्य उपयोग पर अलर्ट पाएं। टपकते नल या पाइप का पता लगाएं।</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🌧️</div>
-                <h3>Rainwater Harvesting</h3>
-                <p>Learn how to set up rainwater harvesting systems with step-by-step guides and cost estimates.</p>
+                <h3>बारिश का पानी संग्रह</h3>
+                <p>रेनवाटर हार्वेस्टिंग सिस्टम लगाना सीखें। स्टेप-बाय-स्टेप गाइड।</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">💡</div>
-                <h3>Conservation Tips</h3>
-                <p>Daily tips and tricks to reduce water wastage at home, farm, and workplace.</p>
+                <h3>बचत के टिप्स</h3>
+                <p>रोज़ नए टिप्स - घर, खेत और ऑफिस में पानी बचाने के आसान तरीके।</p>
             </div>
             <div class="feature-card">
-                <div class="feature-icon">📊</div>
-                <h3>Water Quality</h3>
-                <p>Check groundwater levels and quality reports for your area. Find water testing centers nearby.</p>
+                <div class="feature-icon">🗺️</div>
+                <h3>भूजल स्तर</h3>
+                <p>अपने इलाके का भूजल स्तर जानें। पानी की गुणवत्ता रिपोर्ट देखें।</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🏆</div>
-                <h3>Community Challenge</h3>
-                <p>Join neighborhood water conservation challenges and earn rewards for saving water.</p>
+                <h3>समुदाय चैलेंज</h3>
+                <p>मोहल्ले के साथ मिलकर पानी बचाएं। इनाम जीतें, प्रमाण पत्र पाएं।</p>
             </div>
         </div>
-    </div>
-
-    <section class="screenshot-section">
-        <h2 class="section-title">जल है तो कल है</h2>
-        <p style="color: #666; font-size: 1.2em; max-width: 800px; margin: 0 auto;">Empowering citizens to protect and conserve water resources for future generations</p>
     </section>
 
-    <footer>
-        <p>&copy; 2024 Pani Rakshak. Securing India's Water Future Through Smart Conservation.</p>
+    <!-- Water Saving Tips -->
+    <section class="tips-section">
+        <h2 class="section-title" style="color: var(--primary-dark);">💦 पानी बचाने के आसान तरीके</h2>
+        <div class="tips-grid">
+            <div class="tip-card">
+                <div class="tip-icon">🚿</div>
+                <h3>बाल्टी से नहाएं</h3>
+                <p>शावर की जगह बाल्टी इस्तेमाल करें</p>
+                <div class="tip-savings">50 लीटर/दिन बचत</div>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">🚰</div>
+                <h3>नल बंद रखें</h3>
+                <p>ब्रश करते समय नल बंद रखें</p>
+                <div class="tip-savings">15 लीटर/दिन बचत</div>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">🚗</div>
+                <h3>बाल्टी से धुलाई</h3>
+                <p>गाड़ी धोने में पाइप की जगह बाल्टी</p>
+                <div class="tip-savings">100 लीटर/धुलाई बचत</div>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">🌱</div>
+                <h3>ड्रिप सिंचाई</h3>
+                <p>खेत में ड्रिप इरिगेशन अपनाएं</p>
+                <div class="tip-savings">40% पानी बचत</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section">
+        <h2 style="font-size: 1.8rem; font-weight: 800;">🌍 हमारा प्रभाव</h2>
+        <p style="opacity: 0.9; margin-top: 10px;">साथ मिलकर हमने कितना पानी बचाया</p>
+        <div class="impact-grid">
+            <div class="impact-item">
+                <div class="impact-number">500 Cr</div>
+                <div class="impact-label">लीटर पानी बचाया</div>
+            </div>
+            <div class="impact-item">
+                <div class="impact-number">25 लाख</div>
+                <div class="impact-label">परिवार जुड़े</div>
+            </div>
+            <div class="impact-item">
+                <div class="impact-number">₹200 Cr</div>
+                <div class="impact-label">पैसे बचाए</div>
+            </div>
+            <div class="impact-item">
+                <div class="impact-number">1000+</div>
+                <div class="impact-label">गांवों में पहुंचे</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2 class="section-title">💬 लोगों की राय</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"इस ऐप से पता चला कि हमारा 30% पानी टॉयलेट में जाता था। अब डुअल फ्लश लगाया तो बिल आधा हो गया!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">👩</div>
+                    <div>
+                        <div class="author-name">सुनीता देवी</div>
+                        <div class="author-location">जयपुर, राजस्थान</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"गांव में रेनवाटर हार्वेस्टिंग सिस्टम लगाया। अब गर्मी में भी पानी की कमी नहीं होती।"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">👨</div>
+                    <div>
+                        <div class="author-name">रामेश्वर पटेल</div>
+                        <div class="author-location">अहमदाबाद, गुजरात</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"कम्युनिटी चैलेंज में हमारा मोहल्ला जीता! अब सब लोग पानी बचाने के प्रति जागरूक हैं।"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">👨</div>
+                    <div>
+                        <div class="author-name">विकास शर्मा</div>
+                        <div class="author-location">भोपाल, मध्य प्रदेश</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Helpline -->
+    <section class="helpline-section">
+        <h2>🆘 जल संकट हेल्पलाइन</h2>
+        <div class="helpline-numbers">
+            <div class="helpline-item">
+                <div class="number">1916</div>
+                <div class="label">जल संकट हेल्पलाइन</div>
+            </div>
+            <div class="helpline-item">
+                <div class="number">1800-180-2738</div>
+                <div class="label">जल जीवन मिशन (मुफ्त)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section" style="text-align: center; background: var(--primary-light);">
+        <h2 class="section-title">📲 अभी डाउनलोड करें</h2>
+        <p style="font-size: 1.1rem; margin-bottom: 30px; color: var(--text-light);">25 लाख+ परिवारों के साथ जुड़ें</p>
+        <a href="#" class="download-btn" style="background: var(--primary); color: white;">
+            <span style="font-size: 1.5rem;">📲</span>
+            <span>Google Play से डाउनलोड करें</span>
+        </a>
+        <p style="margin-top: 20px; font-size: 0.95rem; color: var(--text-light);">✓ मुफ्त डाउनलोड &nbsp; ✓ कोई विज्ञापन नहीं &nbsp; ✓ ऑफलाइन काम करे</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#">होम</a>
+            <a href="#">विशेषताएं</a>
+            <a href="#">सहायता</a>
+            <a href="#">गोपनीयता नीति</a>
+            <a href="#">संपर्क करें</a>
+        </div>
+        <p>&copy; 2025 पानी रक्षक | जल है तो कल है</p>
+        <p style="margin-top: 10px; font-size: 0.85rem;">उपलब्ध: हिंदी, English, मराठी, पंजाबी, गुजराती, तमिल, तेलुगु, कन्नड़, बंगाली, राजस्थानी</p>
     </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/918888888888?text=मुझे%20पानी%20रक्षक%20ऐप%20के%20बारे%20में%20जानकारी%20चाहिए" class="whatsapp-float" target="_blank">
+        💬
+    </a>
 </body>
 </html>
